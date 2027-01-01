@@ -34,8 +34,31 @@ testRule('no-deprecated', {
                     attributeChangedCallback;
                 }`,
         },
+        {
+            code: `import * as lwc from 'lwc';
+                export default class extends lwc.LightningElement {
+                    condition = true;
+                }`,
+        },
+        {
+            code: `import * as lwc from 'lwc';
+                class Example extends Other {
+                    static observedAttributes = [];
+                }`,
+        },
     ],
     invalid: [
+        {
+            code: `import lwc, { LightningElement as Base } from 'lwc';
+                class Example extends Base {
+                    static observedAttributes = [];
+                }`,
+            errors: [
+                {
+                    message: /^"observedAttributes" has been deprecated./,
+                },
+            ],
+        },
         {
             code: `import { LightningElement } from 'lwc';
                 export default class extends LightningElement {
